@@ -329,6 +329,49 @@ body {
     padding-right: 10px;
 }
 
+.discord-card h4 {
+    text-decoration: underline;
+}
+
+.discord-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 4px 10px;
+}
+
+.discord-avatar-wrap {
+    position: relative;
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+}
+
+.discord-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.discord-decoration {
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    top: -10%;
+    left: -10%;
+    pointer-events: none;
+}
+
+.discord-details { min-width: 0; }
+.discord-name, .discord-custom-status { overflow-wrap: anywhere; }
+.discord-presence { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 0.9em; }
+.discord-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; background: #80848e; }
+.discord-dot[data-status="online"] { background: #43b581; }
+.discord-dot[data-status="idle"] { background: #faa61a; }
+.discord-dot[data-status="dnd"] { background: #f04747; }
+.discord-custom-status { margin: 0 4px 10px; font-size: 0.85em; color: #d3d3d3; }
+
 .classinator h3 {
     width: fit-content;
     padding: 3px 10px 3px 10px;

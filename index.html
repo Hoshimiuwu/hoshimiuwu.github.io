@@ -4,7 +4,7 @@
 <head>
     <title>Jumpy's hideaway</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=discord-status-2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -39,7 +39,6 @@
 <div class="container">
     <div class="item item-1">
         <div class="classinator" style="position: relative;">
-            <img src="pfp.png" style = "float:right; width: 108px; padding-right: 10px;">
             <div class="star">
                 <img src="star.gif"style="width: 48px;"></img>
             </div>
@@ -170,10 +169,22 @@
             </a>
         </div>
         <div class="item">
-            <div class="classinator gright flexed" style="position: relative;">
-                <h4 style="text-decoration: underline;">Current status:</h4>
-                <span id="statusBadge" class="offline" style="font-size: xx-large; padding-left: 2%;">WIP sorry</span>
-                <h5 id="lastPing">Last Seen - ?</h5>
+            <div class="classinator gright discord-card" id="discord-status" data-user-id="277439369353232385">
+                <h4>Current status:</h4>
+                <div class="discord-profile">
+                    <div class="discord-avatar-wrap">
+                        <img class="discord-avatar" src="pfp.png" width="72" height="72" alt="Jumpy's profile picture">
+                        <img class="discord-decoration" alt="" hidden>
+                    </div>
+                    <div class="discord-details">
+                        <strong class="discord-name">Jumpy</strong>
+                        <div class="discord-presence" role="status">
+                            <span class="discord-dot" aria-hidden="true"></span>
+                            <span class="discord-status-text">Status unavailable</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="discord-custom-status" hidden></p>
             </div>
         </div>
         <div class="item">
@@ -215,6 +226,7 @@
 </body>
 
 <script src="jscript.js"></script>
+<script src="discord-status.js?v=2"></script>
 <script src="oneko.js"></script>
 
 </html> 

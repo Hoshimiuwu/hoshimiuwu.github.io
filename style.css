@@ -120,7 +120,7 @@ body {
 
 .online{
     color:rgb(255, 255, 255);
-    text-shadow: 1px 1px 10px rgb(5, 64, 255)
+    text-shadow: 1px 1px 10px rgb(243, 95, 95)
 }
 
 .offline {
@@ -332,7 +332,7 @@ body {
 .classinator h3 {
     width: fit-content;
     padding: 3px 10px 3px 10px;
-    border-left: 5px solid #4781df;
+    border-left: 5px solid #e17a7a;
     background-image: linear-gradient(45deg, #1e1e1e7d, transparent);
 }
 
@@ -357,11 +357,11 @@ body {
 
 a {
     text-decoration: none;
-    color: rgb(71, 129, 223);
+    color: rgb(225, 122, 122);
 }
 
 a:visited{
-    color: rgb(71, 129, 223);
+    color: rgb(225, 122, 122);
 }
 
 a:hover{

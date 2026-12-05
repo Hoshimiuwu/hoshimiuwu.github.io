@@ -4,9 +4,9 @@
     const board = wrap.querySelector('.game-board');
     const card = wrap.closest('.discord-card');
     const hint = wrap.querySelector('.avatar-hint');
-    hint.hidden = false;
+    if (hint) hint.hidden = false;
     function dismissHint() {
-        hint.hidden = true;
+        if (hint) hint.hidden = true;
     }
     button.addEventListener('pointerenter', event => {
         if (event.pointerType === 'mouse' || event.pointerType === 'pen') dismissHint();

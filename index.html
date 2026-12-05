@@ -4,7 +4,7 @@
 <head>
     <title>Jumpy's hideaway</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="stylesheet" href="style.css?v=discord-status-2">
+    <link rel="stylesheet" href="style.css?v=game-board-12">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -39,9 +39,6 @@
 <div class="container">
     <div class="item item-1">
         <div class="classinator" style="position: relative;">
-            <div class="star">
-                <img src="star.gif"style="width: 48px;"></img>
-            </div>
             <div class="lefthanger" id="hoverElement">
                 <a href="pages/warning.html" target="_blank">
                 <img src="snowbanner.png" id="hiddenimageid" onclick="character();" style="width: 52px;"></img></a>
@@ -56,17 +53,16 @@
             <p style="font-size: larger; text-decoration: underline;">As a little Introduction for myself:</p>
             ⋆ Jumpy / Hoshi ~ She/Her<br>
             ⋆ Professional Girl Kisser<br>
-            ⋆ From Poland, Live in England<br>
+            ⋆ From Poland, Live in E̶n̶g̶l̶a̶n̶d̶ Germany<br>
             ⋆ Love 3D modelling and game dev, also dabble in some random creative stuff<br>
-            ⋆ Games I play: Arknights, PJSekai, Minecraft, 
-            <a href="https://www.youtube.com/watch?v=JSnUF4d9CBk" target="_blank" onmouseover="hoverSound()">League</a>, Fear&Hunger, <br>
+            ⋆ Games I play: Arknights & Endfield, Minecraft, GGST, Fear&Hunger etc.<br>
             ⋆ I also chat a lot on my <a href="https://www.discord.gg/4jHAKjPBxT" target="_blank" onmouseover="hoverSound()">Discord</a> 
             server, discord tag: Jumpyuvu<br>
         </div>
         <marquee behavior="scroll" direction="left" style="color: white; font-style: italic;">
             PS. THIS SITE IS VERY WORK IN PROGRESS
             ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-            I AM CASTING A SPELL ON YOU TO WATCH SOUND EUPHONIUM⠀⠀ITS REALLY COOL!!!
+            I AM CASTING A SPELL ON YOU TO READ THE SUMMER YOU WERE THERE⠀⠀ITS REALLY COOL!!!
             ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
             VOILET EVERGARDEN IS JUST AS GOOD! JS
             ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -113,11 +109,13 @@
             <br><br>
             This was also a chance for me to learn another programming language and see how 
             to host my own websites.  <span style="font-size: x-small;">(thanks for help k0vac)</span>
-            <div class="flowerpillar">
-                <img src="whitesquare.jpg" id="hiddenimageid" onclick="character();" title="Flower in Winter"></img>
-            </div>
-            <div class="flower">
-                <img src="flowerinwinter.webp" id="hiddenimageid" onclick="character();" style="width: 200px;" title="Flower in Winter"></img>
+            <div class="flower-decoration">
+                <div class="flowerpillar">
+                    <img src="whitesquare.jpg" onclick="character();" alt="">
+                </div>
+                <div class="flower">
+                    <img src="flowerinwinter.webp" onclick="character();" title="Flower in Winter" alt="Flower in Winter">
+                </div>
             </div>
         </div>
         <div class="classinator">
@@ -145,6 +143,9 @@
     </div>
     <div class="item">
         <div class="classinator gright" style="position: relative;">
+            <div class="star">
+                <img src="star.gif" style="width: 48px;" alt="">
+            </div>
             <h2 style="text-align: center;">Cool links:</h2>
             <a href="https://twitter.com/Jumpyuvu" target="_blank" onmouseover="hoverSound()">
                 <h3> ❄ Twitter <span class="notes"> </h3>
@@ -173,8 +174,48 @@
                 <h4>Current status:</h4>
                 <div class="discord-profile">
                     <div class="discord-avatar-wrap">
-                        <img class="discord-avatar" src="pfp.png" width="72" height="72" alt="Jumpy's profile picture">
-                        <img class="discord-decoration" alt="" hidden>
+                        <button class="discord-avatar-button" type="button" aria-label="Show Jumpy's games" aria-expanded="false" aria-controls="game-board">
+                            <img class="discord-avatar" src="pfp.png" width="72" height="72" alt="">
+                            <img class="discord-decoration" alt="" hidden>
+                        </button>
+                        <span class="avatar-hint" hidden>hover me!</span>
+                        <div class="game-board" id="game-board" aria-label="Jumpy's game board">
+                            <h4>Favourite game</h4>
+                            <div class="featured-game">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2171440/library_600x900.jpg" alt="" loading="lazy">
+                                <div><strong>Fear &amp; Hunger 2: Termina</strong><p>fearful and hungry</p></div>
+                            </div>
+                            <h4>Games I like</h4>
+                            <div class="game-grid">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2171440/library_600x900.jpg" alt="Fear &amp; Hunger 2: Termina" title="Fear &amp; Hunger 2: Termina" loading="lazy">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900.jpg" alt="Cyberpunk 2077" title="Cyberpunk 2077" loading="lazy">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/292030/library_600x900.jpg" alt="The Witcher 3: Wild Hunt" title="The Witcher 3: Wild Hunt" loading="lazy">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/814380/library_600x900.jpg" alt="Sekiro: Shadows Die Twice" title="Sekiro: Shadows Die Twice" loading="lazy">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1422450/library_600x900.jpg" alt="Deadlock" title="Deadlock" loading="lazy">
+                                <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8fu6.jpg" alt="Minecraft: Java Edition" title="Minecraft: Java Edition" loading="lazy">
+                                <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5wgw.jpg" alt="Fear &amp; Hunger" title="Fear &amp; Hunger" loading="lazy">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/library_600x900.jpg" alt="Baldur's Gate 3" title="Baldur's Gate 3" loading="lazy">
+                            </div>
+                            <h4>Games in rotation</h4>
+                            <div class="rotation-grid">
+                            <div class="featured-game">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1384160/library_600x900.jpg" alt="" loading="lazy">
+                                <strong>Guilty Gear: Strive</strong>
+                            </div>
+                            <div class="featured-game">
+                                <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1422450/library_600x900.jpg" alt="" loading="lazy">
+                                <strong>Deadlock</strong>
+                            </div>
+                            <div class="featured-game">
+                                <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2247310/library_600x900_2x.jpg" alt="" loading="lazy">
+                                <strong>Escape from Tarkov</strong>
+                            </div>
+                            <div class="featured-game">
+                                <img src="https://image.jeuxvideo.com/medias-sm/170231/1702307573-8293-jaquette-avant.jpg" alt="" loading="lazy">
+                                <strong>Arknights: Endfield</strong>
+                            </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="discord-details">
                         <strong class="discord-name">Jumpy</strong>
@@ -226,7 +267,8 @@
 </body>
 
 <script src="jscript.js"></script>
-<script src="discord-status.js?v=2"></script>
+<script src="discord-status.js?v=1"></script>
+<script src="game-board.js?v=7"></script>
 <script src="oneko.js"></script>
 
 </html> 

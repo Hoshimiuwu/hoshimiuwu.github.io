@@ -18,10 +18,11 @@ img{
 body {
     font-family: 'Sansation';
     background-color: rgb(10, 10, 10);
-    background-repeat: no-repeat; 
+    background-image: radial-gradient(circle, rgba(170, 170, 185, 0.3) 0.7px, transparent 0.8px);
+    background-repeat: repeat;
     background-attachment: fixed;
-    background-position: center; 
-    background-size: cover; 
+    background-position: 0 0;
+    background-size: 21px 21px;
     overflow-x: hidden;
 }
 
@@ -78,19 +79,6 @@ body {
     animation-name: fadein;
     animation-duration: 7s;
     animation-timing-function: ease-in-out;
-}
-
-#BackgroundImage{
-    background-image: url("WebsiteBackground.jpg");
-    image-rendering: pixelated;
-    width: 99.65%;
-    height: 100%;
-    opacity: 8%;
-    position: fixed;
-    background-repeat: no-repeat;
-    background-size: cover;
-    z-index: -1;
-    background-color: black;
 }
 
 #title {
@@ -162,7 +150,10 @@ body {
 }
 
 .star {
-    float: right;
+    position: absolute;
+    top: -24px;
+    right: -24px;
+    z-index: 1;
 }
 .star:hover{
     filter: brightness(3);
@@ -170,35 +161,13 @@ body {
   
 .star img {
     display: block;
-    position: absolute;
-    padding-left: 30px;
-    padding-top: 95px;
 }
 
-.flower {
-    float: left;
-}
-
-.flower img{
-    display: block;
-    position: absolute;
-    padding-top: 17px;
-    margin-left: 500px;
-    filter: brightness(2) blur(1px);
-}
-
-.flowerpillar {
-    float: left;
-}
-
-.flowerpillar img{
-    display: block;
-    position: absolute;
-    width: 500px;
-    height: 5px;
-    padding-top: 48px;
-    filter: blur(1px) drop-shadow(0px 2px 2px rgba(196, 196, 196, 0.788));
-}
+.flower-decoration { display: flex; align-items: center; width: 100%; margin-top: 12px; }
+.flowerpillar { flex: 1; min-width: 0; }
+.flowerpillar img { display: block; width: 100%; height: 5px; filter: blur(1px) drop-shadow(0px 2px 2px rgba(196, 196, 196, 0.788)); }
+.flower { flex: 0 0 min(200px, 30%); }
+.flower img { display: block; width: 100%; filter: brightness(2) blur(1px); }
 
 .container {
     display: grid;
@@ -227,10 +196,11 @@ body {
 }
 
 .category-tab{
+    position: relative;
     font-family: inherit;
     font-size: inherit;
     line-height: 1.1;
-    border: 1px solid rgba(255,255,255,0.25);
+    border: 2px solid transparent;
     border-radius: 5px;
     background: rgba(0,0,0,0.35);
     color: whitesmoke;
@@ -247,8 +217,7 @@ body {
 
 .category-tab.active{
     background: rgba(255,255,255,0.16);
-    border-color: rgba(255,255,255,0.72);
-    box-shadow: 0 0 12px rgba(255,255,255,0.1);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
 }
 
 .buttongalleryright{
@@ -292,10 +261,11 @@ body {
     margin: auto;
     display:block;
     width: 75%;
-    background-color: #111;
+    background: linear-gradient(#111, #111) padding-box,
+                linear-gradient(135deg, #292929, #626262 30%, #303030 55%, #757575 78%, #292929) border-box;
     color: white;
     border-radius: 2px;
-    border: 1px solid whitesmoke;
+    border: 2px solid transparent;
     overflow:auto;
 }
 
@@ -304,18 +274,34 @@ body {
 }
 
 .classinator {
+    position: relative;
     padding: 10px 0 10px 10px;
     color: whitesmoke;
-    border: 1px rgba(64, 64, 64, 0.3) solid;
+    border: 2px solid transparent;
     border-radius: 4px;
-    background-image: linear-gradient(to right, rgba(10, 10, 10, 0.1) 50%, rgba(175, 175, 175, 0.05));
+    background: linear-gradient(to right, rgba(10, 10, 10, 0.1) 50%, rgba(175, 175, 175, 0.05));
     width: 100%;
     margin-top: 10px;
     margin-bottom: 10px;
-    box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.075);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.075);
     animation-name: fadein;
     animation-duration: 1s;
     animation-timing-function: ease-in;
+}
+
+.classinator::before,
+.category-tab::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    padding: 2px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #292929, #626262 30%, #303030 55%, #757575 78%, #292929);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
 }
 
 .section-heading {
@@ -325,13 +311,14 @@ body {
 }
 
 .gright{
-    background-image: linear-gradient(to left, rgba(10, 10, 10, 0.1) 0%, rgba(200, 200, 200, 0.075));
+    background: linear-gradient(to left, rgba(10, 10, 10, 0.1) 0%, rgba(200, 200, 200, 0.075));
     padding-right: 10px;
 }
 
 .discord-card h4 {
     text-decoration: underline;
 }
+.discord-card { z-index: 3; }
 
 .discord-profile {
     display: flex;
@@ -345,6 +332,78 @@ body {
     flex: 0 0 72px;
     width: 72px;
     height: 72px;
+}
+
+.discord-card:has(.discord-avatar-wrap:hover),
+.discord-card:has(.discord-avatar-wrap:focus-within),
+.discord-card:has(.discord-avatar-wrap.is-open) { z-index: 3; }
+
+.discord-avatar-button {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.discord-avatar-button:focus-visible { outline: 2px solid #d5c9b0; outline-offset: 5px; }
+.avatar-hint {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    white-space: nowrap;
+    padding: 2px 5px;
+    border: 1px solid rgba(104, 104, 104, 0.5);
+    border-radius: 3px;
+    background: rgba(20, 20, 20, 0.5);
+    color: #eee;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+.game-board {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    top: 12px;
+    left: 12px;
+    width: min(460px, 94vw);
+    box-sizing: border-box;
+    padding: 14px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background: linear-gradient(to left, rgba(10, 10, 10, 0.1) 0%, rgba(200, 200, 200, 0.075)) padding-box,
+                radial-gradient(circle, rgba(170, 170, 185, 0.3) 0.7px, transparent 0.8px) padding-box,
+                linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                linear-gradient(135deg, #292929, #626262 30%, #303030 55%, #757575 78%, #292929) border-box;
+    background-size: auto, 21px 21px, auto, auto;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.075), 0 8px 24px #000b;
+}
+
+.discord-avatar-wrap.is-open .game-board,
+.discord-avatar-wrap.is-hovered .game-board,
+.discord-avatar-wrap:hover .game-board,
+.discord-avatar-button:focus-visible ~ .game-board { display: block; }
+.game-board h4 { margin: 12px 0 8px; text-decoration: none; }
+.game-board h4:first-child { margin-top: 0; }
+.featured-game { display: flex; align-items: center; gap: 12px; font-size: 0.9em; }
+.featured-game + .featured-game { margin-top: 10px; }
+.featured-game img { width: 80px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 5px; flex-shrink: 0; }
+.featured-game p { margin: 5px 0 0; color: #aaa; }
+.game-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.game-grid img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 5px; background: #303035; font-size: 0.7em; }
+.rotation-grid { display: grid; gap: 8px; }
+.rotation-grid .featured-game + .featured-game { margin-top: 0; }
+.rotation-grid .featured-game img { width: 50px; }
+@media (max-width: 500px) {
+    .game-board { padding: 10px; font-size: 0.8em; }
+    .game-grid { gap: 4px; }
+    .featured-game img { width: 64px; }
+    .game-board h4 { margin: 7px 0 5px; }
 }
 
 .discord-avatar {

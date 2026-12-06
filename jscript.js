@@ -14,8 +14,8 @@ if (imageObject && imgs.length > 0) {
     imageObject.style.backgroundImage = "url(" + imgs[counter] + ")"
 }
 
-fowardbutton.addEventListener("click", forward, false)
-backwardbutton.addEventListener("click", backwards, false)
+if (fowardbutton) fowardbutton.addEventListener("click", forward, false)
+if (backwardbutton) backwardbutton.addEventListener("click", backwards, false)
 
 function selectArtCategory(category) {
     if (!artCategories[category]) return
@@ -47,6 +47,7 @@ async function flip(name){
         }
 
         function createSound(file, extras){
+            if (typeof Howl === 'undefined') return { play() {}, volume() {} }
             let howlBase = {
                 src:['aud/'+file]
             }
@@ -91,15 +92,16 @@ function backwards(){
 
 var hoverArea = document.getElementById('hoverElement');
 var audio = document.getElementById('audio');
+if (hoverArea && audio) {
 audio.volume = 0.1;
 hoverArea.onmouseover= function(){
     audio.play();
 }
 hoverArea.onmouseout= function(){
     audio.pause();
-}    
+}
+}
 
 async function reveal() {
-    startButton.remove()
-    backdrop.remove()
+    document.getElementById('backdrop')?.remove()
 }
